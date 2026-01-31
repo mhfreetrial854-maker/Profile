@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Profile Photo Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#e0eafc,#cfdef3);
+  padding:20px;
+  text-align:center;
+}
+.container{max-width:430px;margin:auto;position:relative}
+
+/* HEADER */
+.header{
+  background: linear-gradient(135deg,#0a7cff,#4e9cff,#6dd5fa);
+  padding:22px;
+  border-radius:18px 18px 0 0;
+  color:#fff;
+}
+
+/* PANEL */
+.white-panel{
+  background:#fff;
+  padding:20px;
+  border-radius:0 0 18px 18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+/* FRAME GALLERY */
+.frame-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+.frame-thumb{
+  border:2px solid #ddd;
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+}
+.frame-thumb img{width:100%}
+.frame-thumb.active{border-color:#0a7cff}
+
+/* FILE */
+input[type=file]{display:none}
+.file-btn{
+  padding:14px;
+  background:#0a7cff;
+  color:#fff;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  display:block;
+}
+
+/* CANVAS */
+canvas{
+  width:100%;
+  border:2px dashed #0a7cff;
+  border-radius:12px;
+  margin-top:10px;
+  touch-action:none;
+}
+
+/* LOADER */
+.frame-loading{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.7);
+  border-radius:12px;
+  font-weight:bold;
+  z-index:50;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  background:#0a7cff;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* SHARE */
+.share-title{margin-top:16px;font-weight:bold}
+.share-box{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  margin-top:10px;
+}
+.share-btn{
+  width:50px;height:50px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  color:#fff;
+}
+.fb{background:#1877f2}
+.wa{background:#25d366}
+.copy{background:#555}
+
+/* COUNTER */
+.counter{margin-top:10px;font-weight:bold}
+
+/* FOOTER */
+.footer{
+  margin-top:20px;
+  padding:16px;
+  border-radius:14px;
+  background: linear-gradient(135deg,#0a7cff,#6dd5fa);
+  color:#fff;
+  font-size:13px;
+}
+
+/* FLOATING FOLLOW BAR */
+.social-bar{
+  position:fixed;
+  top:50%;
+  right:10px;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:999;
+}
+.social-bar a{
+  width:48px;height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:#fff;
+  font-size:22px;
+  box-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+.sb-fb{background:#1877f2}
+.sb-tg{background:#0088cc}
+.sb-wa{background:#25d366}
+</style>
+</head>
+
+<body>
+
+<!-- FOLLOW BAR -->
+<div class="social-bar">
+  <a href="https://facebook.com/marufhossamarufhossain.official75" target="_blank" class="sb-fb"><i class="fa-brands fa-facebook-f"></i></a>
+  <a href="https://t.me/Hossain0121" target="_blank" class="sb-tg"><i class="fa-brands fa-telegram"></i></a>
+  <a href="https://wa.me/8801911796258" target="_blank" class="sb-wa"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+
+<div class="container">
+
+<div class="header">
+  <h3>Profile Photo Generator</h3>
+  <p>ফ্রেম সিলেক্ট করে প্রোফাইল তৈরি করুন</p>
+</div>
+
+<div class="white-panel">
+
+<!-- FRAME GALLERY (২নং ফ্রেম ডিলিট করা) -->
+<div class="frame-gallery">
+  <div class="frame-thumb active" onclick="selectFrame(0)">
+    <img src="https://i.ibb.co/QBhHWKw/frame-png.png">
+  </div>
+  <div class="frame-thumb" onclick="selectFrame(1)">
+    <img src="https://i.ibb.co.com/QtLxQHN/20260131-122244.png">
+  </div>
+  <div class="frame-thumb" onclick="selectFrame(2)">
+    <img src="https://i.ibb.co.com/fVzMsfCY/20260131-121657.png">
+  </div>
+  <div class="frame-thumb" onclick="selectFrame(3)">
+    <img src="https://i.ibb.co.com/fdP2kfFL/1769318591664.png">
+  </div>
+  <div class="frame-thumb" onclick="selectFrame(4)">
+    <img src="https://i.ibb.co.com/27cMpT6y/1769318591698.png">
+  </div>
+  <div class="frame-thumb" onclick="selectFrame(5)">
+    <img src="https://i.ibb.co.com/RfM7sP7/IMG-20260126-223629-072.png">
+  </div>
+</div>
+
+<label class="file-btn" for="upload">📷 ছবি বাছাই করুন</label>
+<input type="file" id="upload" accept="image/*">
+<input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1">
+
+<div class="frame-loading" id="frameLoading">ফ্রেম লোড হচ্ছে...</div>
+<canvas id="canvas" width="1080" height="1080"></canvas>
+
+<button onclick="downloadImage()">⬇️ Download Image</button>
+
+<div class="share-title">🔗 শেয়ার করুন বন্ধুদের সাথে</div>
+<div class="share-box">
+  <div class="share-btn fb" onclick="shareFB()"><i class="fa-brands fa-facebook-f"></i></div>
+  <div class="share-btn wa" onclick="shareWA()"><i class="fa-brands fa-whatsapp"></i></div>
+  <div class="share-btn copy" onclick="copyLink()"><i class="fa-solid fa-link"></i></div>
+</div>
+
+<div class="counter">👥 মোট ব্যবহার করেছে: <span id="count">0</span> জন</div>
+
+<div class="footer">© Maruf Hossain | All Rights Reserved</div>
+
+</div>
+</div>
+
+<script>
+/* VISITOR COUNT */
+let count = localStorage.getItem("visitCount");
+if(!count){count=1;localStorage.setItem("visitCount",1);}
+document.getElementById("count").innerText=count;
+
+/* SHARE */
+const pageURL=location.href;
+function shareFB(){window.open(`https://www.facebook.com/sharer/sharer.php?u=${pageURL}`,'_blank')}
+function shareWA(){window.open(`https://wa.me/?text=${pageURL}`,'_blank')}
+function copyLink(){navigator.clipboard.writeText(pageURL);alert("Link copied!")}
+
+/* CANVAS + PINCH ZOOM */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const zoom=document.getElementById("zoom");
+const loader=document.getElementById("frameLoading");
+
+/* FRAMES */
+const FRAMES=[
+"https://i.ibb.co/QBhHWKw/frame-png.png",
+"https://i.ibb.co.com/QtLxQHN/20260131-122244.png",
+"https://i.ibb.co.com/fVzMsfCY/20260131-121657.png",
+"https://i.ibb.co.com/fdP2kfFL/1769318591664.png",
+"https://i.ibb.co.com/27cMpT6y/1769318591698.png",
+"https://i.ibb.co.com/RfM7sP7/IMG-20260126-223629-072.png"
+];
+
+/* PRELOAD */
+const frameImages=[];
+FRAMES.forEach(src=>{
+  const im=new Image();
+  im.crossOrigin="anonymous";
+  im.src=src;
+  frameImages.push(im);
+});
+
+let frame=frameImages[0];
+let img=null,scale=1,ox=0,oy=0;
+let dragging=false,startX=0,startY=0,lastDist=0;
+
+function selectFrame(i){
+  loader.style.display="flex";
+  const f=frameImages[i];
+  if(f.complete){
+    frame=f; loader.style.display="none"; draw();
+  }else{
+    f.onload=()=>{frame=f; loader.style.display="none"; draw();}
+  }
+  document.querySelectorAll(".frame-thumb").forEach((e,n)=>e.classList.toggle("active",n===i));
+}
+
+upload.onchange=e=>{
+  img=new Image();
+  img.onload=()=>{scale=1;ox=0;oy=0;zoom.value=1;draw();}
+  img.src=URL.createObjectURL(e.target.files[0]);
+};
+
+zoom.oninput=e=>{scale=parseFloat(e.target.value);draw();};
+
+/* MOUSE DRAG */
+canvas.onmousedown=e=>{dragging=true;startX=e.offsetX;startY=e.offsetY;}
+canvas.onmousemove=e=>{
+  if(!dragging) return;
+  ox+=e.offsetX-startX;
+  oy+=e.offsetY-startY;
+  startX=e.offsetX; startY=e.offsetY;
+  draw();
+};
+canvas.onmouseup=canvas.onmouseleave=()=>dragging=false;
+
+/* TOUCH + PINCH */
+canvas.ontouchstart=e=>{
+  if(e.touches.length===1){
+    const t=e.touches[0],r=canvas.getBoundingClientRect();
+    startX=t.clientX-r.left; startY=t.clientY-r.top;
+    dragging=true;
+  }
+  if(e.touches.length===2){
+    lastDist=getDist(e);
+  }
+};
+
+canvas.ontouchmove=e=>{
+  e.preventDefault();
+  const r=canvas.getBoundingClientRect();
+  if(e.touches.length===1 && dragging){
+    const x=e.touches[0].clientX-r.left;
+    const y=e.touches[0].clientY-r.top;
+    ox+=x-startX; oy+=y-startY;
+    startX=x; startY=y;
+    draw();
+  }
+  if(e.touches.length===2){
+    const d=getDist(e);
+    scale+=(d-lastDist)/300;
+    scale=Math.max(0.5,Math.min(3,scale));
+    zoom.value=scale;
+    lastDist=d;
+    draw();
+  }
+};
+canvas.ontouchend=()=>dragging=false;
+
+function getDist(e){
+  const dx=e.touches[0].clientX-e.touches[1].clientX;
+  const dy=e.touches[0].clientY-e.touches[1].clientY;
+  return Math.sqrt(dx*dx+dy*dy);
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(img){
+    ctx.drawImage(
+      img,
+      canvas.width/2-img.width*scale/2+ox,
+      canvas.height/2-img.height*scale/2+oy,
+      img.width*scale,
+      img.height*scale
+    );
+  }
+  ctx.drawImage(frame,0,0,canvas.width,canvas.height);
+}
+
+/* 🔥 FACEBOOK-SAFE DOWNLOAD */
+function downloadImage(){
+  const isFB=/FBAN|FBAV/i.test(navigator.userAgent);
+  canvas.toBlob(blob=>{
+    const url=URL.createObjectURL(blob);
+    if(isFB){
+      window.open(url,"_blank");
+      alert("Facebook app detected.\nছবি নতুন ট্যাবে খুলেছে।\nLong press করে Save Image করুন।");
+    }else{
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="profile.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  },"image/png");
+}
+</script>
+
+</body>
+</html>
